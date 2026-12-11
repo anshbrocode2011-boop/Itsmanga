@@ -97,7 +97,7 @@ function getAppOnlyAnswer(rawInput: string): string {
       'Navigating It’s Manga Time:\n' +
       '• Dashboard: Browse featured banners and TOP 20 of this month (ranked by likes, views, and newest).\n' +
       '• Manga & Search: Filter by genre or search by title, author, or genre.\n' +
-      '• Reader: Click "Read now" on any manga to switch chapters, toggle Vertical Strip or Single Page view, like, and comment.\n' +
+      '• Reader: Click "Read now" on any manga to switch chapters, toggle Vertical Strip or Single Page view, enter Full Screen reading mode (press F), like, and comment.\n' +
       '• Forums & Comments: Start discussion threads, post replies, and comment on published titles.\n' +
       '• Analytics: Track real likes, comments, views, chapters, and pages across the platform or your own uploads.'
     );

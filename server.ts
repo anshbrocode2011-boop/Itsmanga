@@ -21,9 +21,10 @@ import {
   uploadMiddleware,
 } from './server/uploads.ts';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const app = express();
 
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(express.json({ limit: '1mb' }));
 
@@ -1292,6 +1293,11 @@ app.get('/api/analytics', optionalAuth, (req: AuthedRequest, res: Response) => {
   });
 });
 
+// Health check for Render and uptime monitors
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ ok: true });
+});
+
 // Multer & Express error handler for API routes
 app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   if (err instanceof Error) {
@@ -1302,7 +1308,13 @@ app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction
 });
 
 async function startServer() {
-  if (process.env.NODE_ENV !== 'production') {
+  const distDir = path.resolve(process.cwd(), 'dist');
+  const hasDistBuild = fs.existsSync(path.join(distDir, 'index.html'));
+  const useViteDev =
+    process.env.VITE_DEV === 'true' ||
+    (process.env.NODE_ENV !== 'production' && !hasDistBuild);
+
+  if (useViteDev) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -1310,7 +1322,6 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));

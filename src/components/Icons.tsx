@@ -19,7 +19,9 @@ export type IconName =
   | 'eye'
   | 'bot'
   | 'send'
-  | 'layers';
+  | 'layers'
+  | 'expand'
+  | 'shrink';
 
 export function Icon({ name, className = 'ic' }: { name: IconName; className?: string }) {
   switch (name) {
@@ -149,6 +151,18 @@ export function Icon({ name, className = 'ic' }: { name: IconName; className?: s
       return (
         <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 2L2 7l10 5 10-5-10-5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+        </svg>
+      );
+    case 'expand':
+      return (
+        <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3" />
+        </svg>
+      );
+    case 'shrink':
+      return (
+        <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7" />
         </svg>
       );
   }
