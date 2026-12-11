@@ -1309,7 +1309,8 @@ app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction
 
 async function startServer() {
   const distDir = path.resolve(process.cwd(), 'dist');
-  const hasDistBuild = fs.existsSync(path.join(distDir, 'index.html'));
+  const indexHtmlPath = path.join(distDir, 'index.html');
+  const hasDistBuild = fs.existsSync(indexHtmlPath);
   const useViteDev =
     process.env.VITE_DEV === 'true' ||
     (process.env.NODE_ENV !== 'production' && !hasDistBuild);
@@ -1322,9 +1323,14 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
+    if (!hasDistBuild) {
+      console.log('dist/index.html not found — running Vite production build...');
+      const { build } = await import('vite');
+      await build();
+    }
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+      res.sendFile(indexHtmlPath);
     });
   }
 
@@ -1333,4 +1339,7 @@ async function startServer() {
   });
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
