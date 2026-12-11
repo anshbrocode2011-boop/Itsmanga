@@ -1,0 +1,6 @@
+{
+  "name": "It's Manga Time",
+  "description": "Full-stack manga uploading and reading platform with accounts, chapter management, community forums, analytics, and an upload guide assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
